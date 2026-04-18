@@ -48,7 +48,7 @@ HashMap * createMap(long capacity) {
     HashMap* map = malloc(sizeof(HashMap));
     if (map == NULL) {
         puts("No se pudo crear el mapa.");
-        return 1;
+        return NULL;
     }
     map->buckets = malloc(sizeof(Pair) * 10);
     map->size = 0;
