@@ -45,7 +45,7 @@ int is_equal(void* key1, void* key2){
 // Inicialice el índice current a -1.
 
 HashMap * createMap(long capacity) {
-    hashMap* map = malloc(sizeof(hashMap));
+    HashMap* map = malloc(sizeof(HashMap));
     if (map == NULL) {
         puts("No se pudo crear el mapa.");
         return 1;

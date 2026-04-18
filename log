@@ -44,3 +44,13 @@ hashmap.c:57:12: error: returning ‘int *’ from a function with incompatible 
    57 |     return map;
       |            ^~~
 ff12d53
+Sat Apr 18 11:45:51 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘createMap’:
+hashmap.c:51:16: error: returning ‘int’ from a function with return type ‘HashMap *’ {aka ‘struct HashMap *’} makes pointer from integer without a cast [-Wint-conversion]
+   51 |         return 1;
+      |                ^
+8b34135
