@@ -50,9 +50,9 @@ HashMap * createMap(long capacity) {
         puts("No se pudo crear el mapa.");
         return NULL;
     }
-    map->buckets = malloc(sizeof(Pair) * 10);
+    map->buckets = malloc(sizeof(Pair) * capacity);
     map->size = 0;
-    map->capacity = 10;
+    map->capacity = capacity;
     map->current = -1;
     return map;
 }
