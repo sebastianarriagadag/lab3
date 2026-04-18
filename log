@@ -10,3 +10,37 @@ Fri Apr 17 06:50:51 PM UTC 2026:
  tests:  3|6
 total_score: 10/60
 dc79fb3
+Sat Apr 18 11:45:29 PM UTC 2026: 
+ hashmap.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘createMap’:
+hashmap.c:48:5: error: unknown type name ‘hashMap’; did you mean ‘HashMap’?
+   48 |     hashMap* map = malloc(sizeof(hashMap));
+      |     ^~~~~~~
+      |     HashMap
+hashmap.c:48:34: error: ‘hashMap’ undeclared (first use in this function); did you mean ‘HashMap’?
+   48 |     hashMap* map = malloc(sizeof(hashMap));
+      |                                  ^~~~~~~
+      |                                  HashMap
+hashmap.c:48:34: note: each undeclared identifier is reported only once for each function it appears in
+hashmap.c:51:16: error: returning ‘int’ from a function with return type ‘HashMap *’ {aka ‘struct HashMap *’} makes pointer from integer without a cast [-Wint-conversion]
+   51 |         return 1;
+      |                ^
+hashmap.c:53:8: error: request for member ‘buckets’ in something not a structure or union
+   53 |     map->buckets = malloc(sizeof(Pair) * 10);
+      |        ^~
+hashmap.c:54:8: error: request for member ‘size’ in something not a structure or union
+   54 |     map->size = 0;
+      |        ^~
+hashmap.c:55:8: error: request for member ‘capacity’ in something not a structure or union
+   55 |     map->capacity = 10;
+      |        ^~
+hashmap.c:56:8: error: request for member ‘current’ in something not a structure or union
+   56 |     map->current = -1;
+      |        ^~
+hashmap.c:57:12: error: returning ‘int *’ from a function with incompatible return type ‘HashMap *’ {aka ‘struct HashMap *’} [-Wincompatible-pointer-types]
+   57 |     return map;
+      |            ^~~
+ff12d53

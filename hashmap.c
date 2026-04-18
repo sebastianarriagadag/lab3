@@ -45,8 +45,16 @@ int is_equal(void* key1, void* key2){
 // Inicialice el índice current a -1.
 
 HashMap * createMap(long capacity) {
-
-    return NULL;
+    hashMap* map = malloc(sizeof(hashMap));
+    if (map == NULL) {
+        puts("No se pudo crear el mapa.");
+        return 1;
+    }
+    map->buckets = malloc(sizeof(Pair) * 10);
+    map->size = 0;
+    map->capacity = 10;
+    map->current = -1;
+    return map;
 }
 
 // 2. Implemente la función void insertMap(HashMap * map, char * key, void * value). 
@@ -69,16 +77,17 @@ void insertMap(HashMap * map, char * key, void * value) {
 //   c - Si llega a una casilla nula, retorne NULL inmediatamente (no siga avanzando, la clave no está)
 // Recuerde actualizar el índice current a la posición encontrada. Recuerde que el arreglo es circular.
 
-Pair * searchMap(HashMap * map,  char * key) {   
+Pair * searchMap(HashMap * map,  char * key) {
+    if (map == NULL || key == NULL) return NULL;
     int pos = hash(key, map->capacity);
-   // int inicio = pos;
+    int inicio = pos;
     while (map->buckets[pos] != NULL) {
         if (strcmp(map->buckets[pos]->key, key) == 0) {
             map->current = pos;
             return map->buckets[pos];
         }
         pos = (pos + 1) % map->capacity;  
-        //if (inicio == pos) return NULL;
+        if (inicio == pos) return NULL;
     }
     return NULL;
 }
