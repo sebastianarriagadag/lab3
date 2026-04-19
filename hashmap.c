@@ -129,8 +129,8 @@ void eraseMap(HashMap * map,  char * key) {
     int pos = hash(key, map->capacity);
     int inicio = pos;
     while (strcmp(map->buckets[pos]->key, key) != 0) {
-        if (map->buckets[pos] == NULL || map->buckets[pos]->key == NULL) return; 
         pos = (pos + 1) % map->capacity;  
+        if (map->buckets[pos] == NULL || map->buckets[pos]->key == NULL) return;
         if (inicio == pos) return;
     }
     map->buckets[pos]->key = NULL;
