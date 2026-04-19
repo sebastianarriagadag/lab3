@@ -180,7 +180,7 @@ void enlarge(HashMap * map) {
     Pair** aux = map->buckets;
     int oldCapacity = map->capacity;
     map->capacity *= 2;
-    map->buckets = calloc(map->capacity, sizeof(Pair));
+    map->buckets = calloc(map->capacity, sizeof(Pair*));
     map->size = 0;
 
     for (int i = 0; i < oldCapacity; i++) {
@@ -191,8 +191,3 @@ void enlarge(HashMap * map) {
     }
     free(aux);
 }
-
-
-
-
-
