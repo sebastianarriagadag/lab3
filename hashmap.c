@@ -178,20 +178,16 @@ void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
     if (map == NULL) return;
     Pair** aux = map->buckets;
-    puts("aux creado");
+    int oldCapacity = map->capacity;
     map->capacity *= 2;
     map->buckets = calloc(map->capacity, sizeof(Pair));
-    puts("buckets creado");
     map->size = 0;
 
-    for (int i = 0; i < map->capacity; i++) {
+    for (int i = 0; i < oldCapacity; i++) {
         if (aux[i] != NULL && aux[i]->key != NULL) {
-            printf("insertando en %i\n", i);
             insertMap(map, aux[i]->key, aux[i]->value);
-            printf("insertado en %i\n", i);
         }
     }
-    puts("creado");
     free(aux);
 }
 
