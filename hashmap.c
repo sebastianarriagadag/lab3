@@ -83,6 +83,11 @@ void insertMap(HashMap * map, char * key, void * value) {
         }
         pos = (pos + 1) % map->capacity;
     }
+    map->buckets[pos] = malloc(sizeof(Pair));
+    if (map->buckets[pos] == NULL) {
+        puts("No se pudo reservar memoria.");
+        return;
+    }
     map->buckets[pos]->key = key;
     map->buckets[pos]->value = value;
     map->size++;
