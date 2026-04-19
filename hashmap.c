@@ -181,6 +181,7 @@ void enlarge(HashMap * map) {
     puts("aux creado");
     map->capacity *= 2;
     map->buckets = calloc(map->capacity, sizeof(Pair));
+    puts("buckets creado");
     map->size = 0;
 
     for (int i = 0; i < map->capacity; i++) {
