@@ -187,6 +187,7 @@ void enlarge(HashMap * map) {
         if (aux[i] != NULL && aux[i]->key != NULL) {
             insertMap(map, aux[i]->key, aux[i]->value);
         }
+        free(aux[i]);
     }
     free(aux);
 }
