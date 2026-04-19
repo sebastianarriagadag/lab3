@@ -186,7 +186,9 @@ void enlarge(HashMap * map) {
 
     for (int i = 0; i < map->capacity; i++) {
         if (aux[i] != NULL && aux[i]->key != NULL) {
+            printf("insertando en %i\n", i);
             insertMap(map, aux[i]->key, aux[i]->value);
+            printf("insertado en %i\n", i);
         }
     }
     puts("creado");
