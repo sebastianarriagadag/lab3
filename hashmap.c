@@ -130,8 +130,7 @@ void eraseMap(HashMap * map,  char * key) {
     int inicio = pos;
     while (strcmp(map->buckets[pos]->key, key) != 0) {
         pos = (pos + 1) % map->capacity;  
-        if (map->buckets[pos] == NULL || map->buckets[pos]->key == NULL) return;
-        if (inicio == pos) return;
+        if (map->buckets[pos] == NULL || map->buckets[pos]->key == NULL || inicio == pos) return;
     }
     map->buckets[pos]->key = NULL;
     map->size--;
@@ -142,7 +141,10 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
-
+    if (map == NULL) return NULL;
+    for (int i = 0; i < map->capacity; i++) {
+        if (map->buckets[i] != NULL && map->buckets[pos]->key != NULL) return map->buckets[i];
+    }
     return NULL;
 }
 
