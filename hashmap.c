@@ -51,6 +51,10 @@ HashMap * createMap(long capacity) {
         return NULL;
     }
     map->buckets = malloc(sizeof(Pair) * capacity);
+    if (map->buckets == NULL) {
+        puts("No se pudo reservar memoria.");
+        return NULL;
+    }
     map->size = 0;
     map->capacity = capacity;
     map->current = -1;
@@ -67,7 +71,18 @@ HashMap * createMap(long capacity) {
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
 void insertMap(HashMap * map, char * key, void * value) {
-
+    if (map == NULL || key == NULL) return NULL;
+    int pos = hash(key, map->capacity);
+    while (!(map->buckets[pos] == NULL || map->buckets[pos]->key == NULL)) {
+        if (strcmp(map->buckets[pos]->key, key) == 0) {
+            puts("La clave ya existe.");
+            return;
+        }
+        pos = (pos + 1) % map->capacity;
+    }
+    map->buckets[pos]->key = key;
+    map->buckets[pos]->value = value;
+    map->size++;
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
