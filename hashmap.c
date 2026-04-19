@@ -178,6 +178,7 @@ void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
     if (map == NULL) return;
     Pair** aux = map->buckets;
+    puts("aux creado");
     map->capacity *= 2;
     map->buckets = calloc(map->capacity, sizeof(Pair));
     map->size = 0;
