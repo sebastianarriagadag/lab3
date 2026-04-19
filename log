@@ -124,3 +124,9 @@ hashmap.c:146:53: error: ‘pos’ undeclared (first use in this function); did 
       |                                                     pow
 hashmap.c:146:53: note: each undeclared identifier is reported only once for each function it appears in
 cde10e5
+Sun Apr 19 10:02:55 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  12|2
+total_score: 40/60
+8c1c75d
