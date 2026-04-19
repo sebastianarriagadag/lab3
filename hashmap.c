@@ -179,7 +179,7 @@ void enlarge(HashMap * map) {
     if (map == NULL) return;
     Pair** aux = map->buckets;
     map->capacity *= 2;
-    map->buckets = calloc(map->capacity * 2, sizeof(Pair*));
+    map->buckets = calloc(map->capacity, sizeof(Pair));
     map->size = 0;
 
     for (int i = 0; i < map->capacity; i++) {
