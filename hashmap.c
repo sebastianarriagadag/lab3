@@ -55,6 +55,9 @@ HashMap * createMap(long capacity) {
         puts("No se pudo reservar memoria.");
         return NULL;
     }
+    for (int i = 0; i < capacity; i++) {
+        map->buckets[i] = NULL;
+    }
     map->size = 0;
     map->capacity = capacity;
     map->current = -1;
@@ -122,8 +125,16 @@ Pair * searchMap(HashMap * map,  char * key) {
 // Recuerde actualizar la variable size.
 
 void eraseMap(HashMap * map,  char * key) {    
-
-
+    if (map == NULL || key == NULL) return;
+    int pos = hash(key, map->capacity);
+    int inicio = pos;
+    while (strcmp(map->buckets[pos]->key, key) != 0) {
+        if (map->buckets[pos] == NULL) return; 
+        pos = (pos + 1) % map->capacity;  
+        if (inicio == pos) return;
+    }
+    map->buckets[pos]->key = NULL;
+    map->size--;
 }
 
 // 5. Implemente las funciones para recorrer la estructura: Pair * firstMap(HashMap * map) retorna el primer Pair válido del arreglo buckets. 
