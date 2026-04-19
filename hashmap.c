@@ -176,8 +176,18 @@ Pair * nextMap(HashMap * map) {
 
 void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
+    if (map == NULL) return;
+    Pair** aux = map->buckets;
+    map->capacity *= 2;
+    map->buckets = calloc(map->capacity * 2, sizeof(Pair*));
+    map->size = 0;
 
-
+    for (int i = 0; i < map->capacity; i++) {
+        if (aux[i] != NULL && aux[i]->key != NULL) {
+            insertMap(map, aux[i]->key, aux[i]->value);
+        }
+    }
+    free(aux);
 }
 
 
